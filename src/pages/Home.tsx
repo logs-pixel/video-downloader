@@ -1,5 +1,5 @@
 const REPO = "logs-pixel/video-downloader";
-const EXE_URL = `https://github.com/${REPO}/releases/latest/download/${encodeURIComponent("영상다운로더.exe")}`;
+const EXE_URL = `https://github.com/${REPO}/releases/latest/download/${"VideoDownloader.exe"}`;
 
 export default function Home() {
   return (
