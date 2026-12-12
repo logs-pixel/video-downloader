@@ -1,0 +1,31 @@
+name: Build exe
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name 영상다운로더 downloader/main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 영상다운로더
+          path: dist/영상다운로더.exe
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" "dist/영상다운로더.exe" --title "$env:GITHUB_REF_NAME" --notes "Windows 실행 파일"
+        shell: pwsh
